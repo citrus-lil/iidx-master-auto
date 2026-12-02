@@ -34,4 +34,4 @@ jobs:
         with:
           name: music-master
           path: music_master.csv
-          retention-days: 1
+          retention-days: 7
