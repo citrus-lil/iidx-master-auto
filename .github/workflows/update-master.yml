@@ -1,0 +1,37 @@
+
+name: Update IIDX Music Master
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 18 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: music-master-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Convert music master
+        run: python convert_master.py
+
+      - name: Save CSV artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: music-master
+          path: music_master.csv
+          retention-days: 1
